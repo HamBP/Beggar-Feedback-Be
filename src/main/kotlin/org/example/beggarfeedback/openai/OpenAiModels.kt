@@ -7,7 +7,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
 
 data class OpenAiRequest(
     val model: String,
-    val input: List<InputMessage>,
+    val input: List<InputItem>,
     val text: TextConfig = TextConfig(),
     val reasoning: ReasoningConfig = ReasoningConfig(),
     val tools: List<Any> = emptyList(),
@@ -19,9 +19,16 @@ data class OpenAiRequest(
 )
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-data class InputMessage(
-    val role: String,
-    val content: List<ContentPart>,
+data class InputItem(
+    // role-based messages (developer, user, assistant)
+    val role: String? = null,
+    val content: List<ContentPart>? = null,
+    // reasoning item
+    val type: String? = null,
+    val summary: List<Any>? = null,
+    @JsonProperty("encrypted_content")
+    val encryptedContent: String? = null,
+    // shared
     val id: String? = null,
 )
 

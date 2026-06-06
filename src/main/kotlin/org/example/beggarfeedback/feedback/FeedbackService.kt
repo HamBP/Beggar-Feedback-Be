@@ -12,14 +12,16 @@ class FeedbackService(
     private val openAiService: OpenAiService,
 ) {
     @Transactional
-    fun process(input: String): String {
+    fun rationalize(input: String): String = process(input, openAiService::rationalize)
+
+    @Transactional
+    fun feedback(input: String): String = process(input, openAiService::feedback)
+
+    private fun process(input: String, call: (String) -> String): String {
         val log = feedbackRepository.save(FeedbackLog(inputText = input))
-
-        val output = openAiService.transform(input)
-
+        val output = call(input)
         log.outputText = output
         feedbackRepository.save(log)
-
         return output
     }
 }
