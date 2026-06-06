@@ -82,8 +82,8 @@ private const val FEEDBACK_PROMPT = """사용자가 소비 내역을 입력하�
 @Service
 class OpenAiService(
     @Value("\${openai.api.key}") private val apiKey: String,
-    @Value("\${openai.api.url}") private val apiUrl: String,
-    @Value("\${openai.model}") private val model: String,
+    private val apiUrl: String = "https://api.openai.com/v1/responses",
+    private val model: String = "gpt-5.5",
 ) {
     private val restClient = RestClient.create()
 
